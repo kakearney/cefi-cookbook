@@ -1,3 +1,4 @@
+(sec:dataset:experiments)=
 ##  Experiment types
 
 Regional model configurations can be used to run a wide variety of different types of simulations.  This is accomplished by using different datasets as the input forcing for the models.  
@@ -18,8 +19,8 @@ Note that the CEFI hindcast simulations do not themselves assimilate observation
 
 More info:
 
-- @ross_high-resolution_2023: NWA12 domain configuration and hindcast simulation documentation paper 
-- @drenkard_regional_2025: NEP10k domain configuration and hindcast simulation documentation paper
+- {cite:t}`ross_high-resolution_2023`: NWA12 domain configuration and hindcast simulation documentation paper 
+- {cite:t}`drenkard_regional_2025`: NEP10k domain configuration and hindcast simulation documentation paper
 <!-- Negrete Gacia et al. (https://doi.org/10.5194/egusphere-2026-1877): HIC6k, in discussions -->
 
 ### Forecasts
@@ -44,16 +45,16 @@ Retrospective forecasts are primarily used to skill test a forecast model.  By c
 
 More info:
 
-- @Ross2024-pf: NWA12 seasonal forecast skill assessment
+- {cite:t}`Ross2024-pf`: NWA12 seasonal forecast skill assessment
 <!-- Jacox et al. (https://doi.org/10.5194/egusphere-2026-5844): NEP10k, in discussions -->
 
 #### Seasonal forecast initializations (partial year hindcast)
 
 The CEFI seasonal forecasts are initialized from a hindcast simulation, rather than directly from observations.  This allows the starting conditions to be as close to real-world as possible while avoiding spinup artifacts that would arise from starting from a reanalysis product directly.
 
-The CEFI hindcast simulations are updated once per year, while forecasts are produced four times per year.  The seasonal forecast initializations extend the hindcasts from the end of the last annual hindcast release to the starting date of the forecast.  These updates require the use of some interim data products, departing from the published hindcast forcing configurations.  
+The CEFI hindcast simulations are updated once per year, while forecasts are produced four times per year.  The seasonal forecast initializations extend the hindcasts from the end of the last annual hindcast release to the starting date of the forecast.  While very similar in their configurations to the hindcasts themselves, these updates differ from the yearly hindcasts in that they 1) require the use of some interim data products (e.g., the GLOAF Analysis and Forecast product replaces the GLORYS Reanalysis product for later-season ocean boundary conditions) and 2) they apply gentle nudging towards the renanalysis-based ocean conditions used to initialize the SPEAR model itself.
 
-In addition to their use as forecast initialization, data from these simulations may be used to get more recent estimates of ocean and biogeochemical conditions.  However, users should keep in mind the interim nature of the forcing used for these simulations, and it is recommended that they replace use of seasonal forecast initialization data with hindcast data once it becomes available.
+In addition to their use as forecast initialization, data from these simulations may be used to get more recent estimates of ocean and biogeochemical conditions.  However, users should keep in mind the interim nature of the forcing used for these simulations, and it is recommended that they replace use of these partial-year hindcasts with their full-year hindcast counterparts as soon as those become available.
 
 ### Decadal forecasts
 
@@ -65,7 +66,7 @@ Like the seasonal forecasts, each decadal forecast includes a 10-member ensemble
 
 More info:
 
-- @Koul2024-ko: NWA decadal forecast paper
+- {cite:t}`Koul2024-ko`: NWA decadal forecast paper
 
 #### Decadal forecast initializations
 
@@ -74,6 +75,7 @@ The CEFI decadal forecasts are initialized from a downscaled version of the SPEA
 In addition to serving as an initialization dataset for decadal forecast, these decadal forecast initialization simulations can supplement the hindcast simulations.  While the input forcing is not as tightly tied to observations as the reanalysis-forced hindcasts, the simulations cover a longer period (1965--2022) and can sometimes suffice as a hindcast extension when simulation data from earlier years are needed.
 
 ### Multi-decadal outlooks
+<!-- Can we go back to calling these projections? -->
 
 Multi-decadal outlooks focus on predicting the change in the Earth system over multidecadal to century time scales.  On these time scales, the conditions at the start of the simulation are much less important than in short-term forecasts.  Instead, changes in long-term drivers, especially the concentrations of CO2 and other greenhouse gasses in the atmosphere, control the outcomes.  
 
@@ -81,7 +83,7 @@ The CEFI multi-decadal outlooks are driven by selected simulations from the 6th 
 
 #### Historical
 
-The CMIP6 historical simulations cover the period of 1850--2014, and are forced by historical emissions and radiative forcing.  Apart from these upper atmosphere forcings, the models are free running and not influenced by observations.  This means that the models in the suite should  skillfully reproduce mean conditions and the frequency of events like climate oscillations (ENSO, PDO) and extremes (heat waves, storms, etc), but there is not a 1:1 correspondance with real world events.
+The CMIP6 historical simulations cover the period of 1850--2014, and are forced by historical emissions and radiative forcing.  Apart from these upper atmosphere forcings, the models are free running and not influenced by observations.  This means that the models in the suite should skillfully reproduce mean conditions and the frequency of events like climate oscillations (ENSO, PDO) and extremes (heat waves, storms, etc), but there is not a 1:1 correspondance with real world events.
 
 The CEFI simulations downscale the latter portion (1950--2014) of the historical runs from five parent models: GFDL-ESM4, IPSL-CM6A, UKESM1, CMCC-ESM2, and CNRM-ESM2-1.  These models include the necessary physical and biogeochemical forcing/initial variables required by the CEFI regional model configurations and sample the span of climate sensitivities within the larger suite of models.
 
@@ -89,7 +91,7 @@ The historical simulations are used to initialize the various SSPs and to provid
 
 #### SSPs
 
-The Shared Socioeconomic Pathways (SSP) in CMIP6 reflect potential storylines for how the earth might change under different assumptions population growth, development, and mitgation strategies.  These simulations run from 2015--2100.
+The Shared Socioeconomic Pathways (SSPs) in CMIP6 reflect potential storylines for how the earth might change under different assumptions of population growth, development, and mitgation strategies.  These simulations run from 2015--2100.
 
 For each of parent model, the CEFI suite downscales four different SSPs: SSP1-2.6, SSP2-4.5, SSP3-7.0, and SSP5-8.5.
 

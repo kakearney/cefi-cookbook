@@ -9,8 +9,9 @@ defaults:  # The defaults key will be applied to all chapters and sub-sections
 parts:
   - caption: Dataset Overview
     chapters:
+    - file: content/dataset_description/intro.md
     - file: content/dataset_description/regions.md
-    - file: content/dataset_description/expoeriment_type.md
+    - file: content/dataset_description/experiment_type.md
     - file: content/dataset_description/grid_spatial.md
   - caption: Data Access
     chapters:

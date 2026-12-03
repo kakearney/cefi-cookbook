@@ -41,9 +41,13 @@ html:
 sphinx:
   config:
     html_show_copyright: false
+    bibtex_reference_style: author_year
 
 
 launch_buttons:
   notebook_interface: jupyterlab # The interface interactive links will activate ["classic", "jupyterlab"]
   binderhub_url: "https://mybinder.org"
   colab_url: "https://colab.research.google.com"
+
+bibtex_bibfiles:
+    - content/references.bib
