@@ -10,9 +10,11 @@ parts:
   - caption: Dataset Overview
     chapters:
     - file: content/dataset_description/intro.md
-    - file: content/dataset_description/regions.md
-    - file: content/dataset_description/experiment_type.md
-    - file: content/dataset_description/grid_spatial.md
+      sections:
+      - file: content/dataset_description/regions.md
+      - file: content/dataset_description/experiment_type.md
+      - file: content/dataset_description/grids.md
+    - file: content/dataset_description/file_folder_structure.md
   - caption: Data Access
     chapters:
     - file: content/data_access/access_cefi.md

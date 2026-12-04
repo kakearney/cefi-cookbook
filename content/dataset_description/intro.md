@@ -1,7 +1,7 @@
 (sec:dataset:intro)=
 ## Introduction
 
-The CEFI dataset includes the output of regional MOM6 simulations that span a variety of regional domains, experiment types, focus areas, and spatiotemporal scales.  In this Dataset Overview section, we provide some high-level context for the dataset to help users better explore, sift through, and understand the data available.  We hope this will serve as a quick introduction for users new to working with this type of ocean model output, and also as a place to highlight and aggregate key information about each dataset.
+The CEFI dataset is a collection of regional MOM6 ocean simulation output that spans a variety of regional domains, experiment types, focus areas, and spatiotemporal scales.  In this Dataset Overview section, we provide some high-level context for the dataset to help users better explore, sift through, and understand the data available.  We hope this will serve as a quick introduction for users new to working with this type of ocean model output, and also as a place to highlight and aggregate key information about each dataset.
 
 ### A very brief intro to MOM6
 
@@ -12,17 +12,44 @@ For the CEFI program, MOM6 is used in a regional configuration, usually coupled 
 MOM6 is widely used today in both global and regional configurations by major earth system modeling centers around the world.  For more information about the model and its many current uses, and to access its public development tools, please visit the [MOM6 Documentation](https://mom-ocean.github.io).
 
 
-### The CEFI Dataset
+### The CEFI Dataset components
 
-The CEFI dataset is organized as follows.
+The CEFI dataset is organized around a few different components.  
+
+**Region/domain: Where?**
+
+The model grid determines where the simulation is located in the world and the spatial resolution at which that region is resolved.  See {ref}`sec:dataset:regions` for more information about the primary CEFI regions.
+
+**Experiment type: When?**
+
+The experiment type encompasses the type of forcing datasets used to drive the model, generally determining whether the simulation is retrospective (hindcasts) or forward-looking (forecast and projections).  Different experiment types are designed to explore different types of research and management questions.  See {ref}`sec:dataset:experiments` pages for more details on the 
+experiment types available within the CEFI collections.
+
+**Grid options: How was it saved?**
+
+CEFI data is available on two different spatial grids (native and regridded) and a variety of temporal archiving grids. See {ref}`sec:dataset:grids` for more information about these grids.
+
+**Variables: What?**
+
+The MOM6-SIS2-COBALT model includes hundreds of different output diagnostic variables, ranging from common ocean and ecosystem properties like temperature, salinity, and phytoplankton biomass to obscure intermediate properties likely only examined by a handful of topic area experts.  But the diagnostic archiving scheme is very flexible, meaning that lead modelers can choose which of these to archive, and at what temporal resolution, for any given simulation.  
+
+Some efforts have been made to standardize the output diagnostics across CEFI simulation types, but you may still find considerable variability in what is available across each.  We recommend using the [interactive availability matrix](https://viz.pmel.noaa.gov/cefi) to peruse which variables are available across simulations; see {ref}`sec:dataaccess:findingdata` for more details.
+
+**Release: When was it updated?**
+
+<!-- TODO: come back to this once I've sorted out the releases -->
+
+<!-- 
 
 **Datasets (Repositories)**
 
+
+
 At the highest level, simulation output is collected into individual repositories based on two characteristics:
 
-Regional grid: The model grid determines where the simulation is located in the world and the spatial resolution at which that region is resolved.
+Regional grid: 
 
-Experiment type: The experiment type encompasses the type of forcing used to drive the model, generally determining whether the simulation is retrospective (hindcasts) or forward-looking (forecast and projections).
+Experiment type: 
 
 The naming scheme for the CEFI datasets follows a "gridname-experiment-type" naming scheme.  See the {ref}`sec:dataset:regions` and {ref}`sec:dataset:experiments` pages for more details on the specific model grids and experiment types available within the CEFI collections.
 
@@ -35,9 +62,4 @@ The first grouping separates output based on whether variables are located on th
 The second grouping level separates variables based on their temporal archiving period.  Internally, the MOM6 uses a few different time steps for different processes, on the order of a few minutes, but output is typically archived over longer intervals for dataset size considerations.  In the CEFI dataset, a few key variables are archived using daily averages.  The majority of output diagnostics are archived at monthly resolution, and a handful at yearly resolution.  Each domain may also include static variables, which refer to non-time-varying diagnostics, typically those related to the model grid (e.g., bathymetry, grid cell area).
 
 **Variables**
-
-The MOM6-SIS2-COBALT model includes hundreds of different output diagnostic variables, ranging from common ocean and ecosystem properties like temperature, salinity, and phytoplankton biomass to obscure intermediate properties likely only examined by a handful of topic area experts.  But the diagnostic archiving scheme is very flexible, meaning that lead modelers can choose which of these to archive, and at what temporal resolution, for any given simulation.  
-
-Some efforts have been made to standardize the output diagnostics across CEFI simulation types, but you may still find considerable variability in what is available across each.  We recommend using the [interactive availability matrix](https://viz.pmel.noaa.gov/cefi) to peruse which variables are available across simulations; see {ref}`sec:dataaccess:findingdata` for more details.
-
-
+ -->

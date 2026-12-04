@@ -1,7 +1,7 @@
 (sec:dataset:grids)=
-## Spatial grids
+## Grids
 
-CEFI output data is currently available on two types of horizontal spatial grids: the native grid (also referred to as raw in legacy datasets) and the regridded grid.
+CEFI output data is currently available on two types of horizontal spatial grids: the native grid (also referred to as raw in legacy datasets) and the regridded grid, and a few different temporal grids.
 
 ### The native (raw) horizontal grid
 
@@ -112,3 +112,33 @@ While the vertical layers are time-varying internally to the model, the output d
 The remapping process is conservative, meaning that these values can be used to calculate mass and momentum budgets without needing access to the native vertical grid.
 
 Depth layer interface depth (`z_i`) and mid-layer depth (`z_l`) variables can be found in each of the 3D variable files.  This vertical grid is identical between the two horizontal grid options (native and regridded).
+
+### Temporal grids
+
+Internally, the MOM6 uses a few different time steps for different processes, each on the order of seconds to minutes. But output is typically archived over longer intervals for dataset size considerations.  
+
+In the CEFI dataset, the following temporal archiving options are available:
+
+#### Daily
+
+Due to space considerations, this option is usually limited to the most commonly-used spatially-two-dimensional variables, such as surface- or bottom-layer or depth-integrated variants.
+
+#### Monthly
+
+The majority of output diagnostics, including both spatially two-dimensional and three-dimensional diagnostics, are archived at monthly resolution.
+
+#### Yearly
+
+Annual values are available for a small number of variables in some simulations. 
+
+#### Static
+
+Each domain also includes static variables, which refer to non-time-varying diagnostics.  The static collections include the following variables:
+
+- **geolat/geolon variations**: Geographic coordinates (lat/lon) for the h-, q-, u-, and v-grids.
+- **areacello variations**: derived from "area [of] cell o[cean]", these hold the areas of the grid cells
+- **deptho**: depth of each ocean grid cell
+- **Coriolis**: Coriolis parameter at each corner point
+- **wet variations**: wet/dry mask indicating which grid cells are ocean (1) and which are land (0)
+- **dx/dy variations**: geometry variables defining various distances across and between grid cells.  These are handy shortcuts when you need to calculate areas, derivatives, etc ({numref}`fig-arakawagrid`).
+- **COSROT,SINROT**: found in the ice static collection, these are rotation values to transform directional values from along-grid orientation to geographic east/north orientation.
